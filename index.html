@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지구 끝의 온실 발표</title>
+<style>
+:root{--green:#2F6B4F;--light:#E8F1EC;--ink:#1F2A24;--gray:#6B7670;--warm:#B57A2E;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#111;overflow:hidden;font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center;background:#fff;overflow:hidden}
+.slide{position:absolute;inset:0;display:none;padding:70px 70px 0 76px;background:#fff}
+.slide.on{display:block}
+.slide::before{content:"";position:absolute;left:0;top:0;bottom:0;width:24px;background:var(--green)}
+.kicker{font-size:15px;font-weight:700;color:var(--green);margin-bottom:6px}
+h2{font-size:34px;line-height:1.25;font-weight:800;margin-bottom:30px}
+.foot{position:absolute;left:76px;bottom:20px;font-size:12px;color:var(--gray)}
+.num{position:absolute;right:70px;bottom:20px;font-size:12px;color:var(--gray)}
+.cols{display:grid;gap:24px;height:480px}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:1fr 1fr 1fr}
+.card{position:relative;background:var(--light);padding:22px 28px 22px 32px;border-left:8px solid var(--green)}
+.card.warm{border-left-color:var(--warm)}
+.card h3{font-size:21px;color:var(--green);margin-bottom:16px;line-height:1.3}
+.card.warm h3{color:var(--warm)}
+.card p,.card li{font-size:19px;line-height:1.55;margin-bottom:10px}
+.card ul{list-style:none}
+.card.s{font-size:17px}.card.s p,.card.s li{font-size:17px}
+.sub{font-size:16px;color:var(--gray);margin:-14px 0 14px}
+.bars{margin-bottom:14px}
+.bar{display:flex;align-items:center;gap:14px;height:38px;font-size:18px;font-weight:700}
+.bar span.l{width:190px}
+.bar i{display:block;height:24px;background:var(--green)}
+.bar i.g{background:var(--gray)}
+.bar b{color:var(--green)}.bar b.g{color:var(--gray)}
+.cover,.end{background:var(--green)!important;color:#fff;padding-top:110px}
+.cover::before,.end::before{display:none}
+.cover .top{font-size:19px;color:var(--light);margin-bottom:26px}
+.cover h1{font-size:54px;line-height:1.25;font-weight:800;margin-bottom:46px}
+.rule{width:120px;height:5px;background:#fff;margin-bottom:30px}
+.cover p,.end p{font-size:22px;line-height:1.7}
+.end h1{font-size:44px;line-height:1.35;font-weight:800;margin-bottom:36px}
+.end .top{font-size:19px;color:var(--light);margin-bottom:22px}
+.books .b{display:flex;align-items:center;gap:22px;background:var(--light);height:92px;padding:0 24px;margin-bottom:18px}
+.books .b.hl{background:var(--green);color:#fff}
+.books .b strong{font-size:32px;color:var(--green);width:30px}
+.books .b.hl strong{color:#fff}
+.books .b div{font-size:22px;font-weight:800}
+.books .b small{display:block;font-size:15px;font-weight:400;color:var(--gray);margin-top:2px}
+.books .b.hl small{color:var(--light)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.step{background:var(--light);padding:28px;height:300px}
+.step .o{width:56px;height:56px;border-radius:50%;background:var(--green);color:#fff;font-size:26px;font-weight:800;display:grid;place-items:center;margin-bottom:22px}
+.step h3{font-size:24px;color:var(--green);margin-bottom:12px}
+.step p{font-size:19px;line-height:1.55}
+.take{font-size:21px;font-weight:700;margin-top:34px}
+.score{background:var(--green);color:#fff;text-align:center;padding:26px 18px}
+.score small{font-size:17px;color:var(--light)}
+.score .big{font-size:64px;font-weight:800;margin:20px 0 24px}
+.score p{font-size:18px;margin-bottom:8px}
+#hud{position:fixed;right:14px;top:8px;color:#888;font:12px sans-serif;z-index:5;opacity:.7}
+#notes{position:fixed;left:0;right:0;bottom:0;background:rgba(20,30,25,.95);color:#fff;font-size:18px;line-height:1.6;padding:16px 28px;display:none;z-index:6;max-height:35vh;overflow:auto}
+#notes.on{display:block}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<section class="slide cover" data-notes="(30초) 안녕하세요, 독심술 팀입니다. 저희가 한 학기 동안 읽은 책 중 『지구 끝의 온실』로 토론한 내용을 10분 안에 발표하겠습니다.">
+  <div class="top">2026 독서토론클럽 수료식 및 독서토론 발표회</div>
+  <h1>『지구 끝의 온실』<br>우리는 무엇을 두고 토론했나</h1>
+  <div class="rule"></div>
+  <p>김초엽 장편소설 · 팀별 독서토론 활동 보고<br>독심술 팀 (12기)</p>
+</section>
+
+<section class="slide" data-notes="(1분) 저희는 책을 읽고, 모여서 토론하고, 서평을 쓰는 순서로 활동했습니다. 책은 세 권이고 오늘은 그중 1회차 책을 소개합니다.">
+  <div class="kicker">팀 활동 보고</div><h2>독심술 팀은 한 학기 동안 이렇게 활동했습니다</h2>
+  <div class="cols c2" style="grid-template-columns:1.2fr 1fr">
+    <div class="books">
+      <p style="font-size:22px;font-weight:800;color:var(--green);margin-bottom:16px">읽은 책 3권 · 토론 4회차</p>
+      <div class="b hl"><strong>1</strong><div>지구 끝의 온실<small>김초엽 · 오늘 발표할 책</small></div></div>
+      <div class="b"><strong>2</strong><div>라스트 젤리 샷<small>청예 · 2~3회차</small></div></div>
+      <div class="b"><strong>3</strong><div>태양 아래 올리브<small>김초엽 · 4회차</small></div></div>
+    </div>
+    <div class="card" style="height:340px;margin-top:48px"><h3>활동 순서</h3>
+      <ul><li>① 책 읽기와 별점 매기기</li><li>② 인상 깊은 부분 나누기</li><li>③ 논제를 직접 만들어 토론하기</li><li>④ 책마다 서평 쓰기, 활동일지 남기기</li></ul></div>
+  </div>
+</section>
+
+<section class="slide" data-notes="(1분) 더스트라는 재난이 지나간 뒤, 식물 모스바나가 퍼지는 이유를 쫓아가는 이야기입니다. 과거와 현재가 번갈아 나오고, 뒤에서 밝혀지는 사실 때문에 앞 장면을 다시 읽게 됩니다.">
+  <div class="kicker">발표 도서</div><h2>『지구 끝의 온실』은 재난 이후를 '돌봄'으로 그린 소설입니다</h2>
+  <div class="cols c3">
+    <div class="card"><h3>책 정보</h3><ul><li>김초엽 첫 장편소설</li><li>2021년 자이언트북스</li><li>세 부분 구성</li><li>기후 위기와 불평등, 연대와 돌봄</li></ul></div>
+    <div class="card"><h3>줄거리</h3><p>더스트가 지구를 덮친 시대가 지나고, 아영이 폐허 도시 해월에서 퍼지는 식물 모스바나를 조사한다.</p><p>조사는 과거의 프림 빌리지로 이어지고, 나오미·지수·레이첼의 이야기가 드러난다.</p></div>
+    <div class="card"><h3>특징</h3><ul><li>현재와 과거가 번갈아 나온다</li><li>중요한 사실을 뒤늦게 밝힌다 (지연된 폭로)</li><li>사람뿐 아니라 식물과 기계도 이야기의 중심에 선다</li></ul></div>
+  </div>
+</section>
+
+<section class="slide" data-notes="(40초) 정답을 찾는 토론이 아니라 내 생각을 촘촘하게 만드는 토론이었습니다. 논제는 팀원이 각자 책에서 발췌한 문장과 함께 직접 냈습니다.">
+  <div class="kicker">토론 방식</div><h2>토론은 '소감 → 인상 깊은 장면 → 논제' 순서로 진행했습니다</h2>
+  <div class="steps">
+    <div class="step"><div class="o">1</div><h3>별점과 소감</h3><p>각자 5점 만점으로 평가하고 이유를 말한다</p></div>
+    <div class="step"><div class="o">2</div><h3>인상 깊은 장면</h3><p>문장과 쪽수를 골라 이유를 나눈다</p></div>
+    <div class="step"><div class="o">3</div><h3>논제 토론</h3><p>팀원이 낸 논제로 찬반과 이유를 듣는다</p></div>
+  </div>
+  <p class="take">정답을 찾기보다, 내 생각을 촘촘하게 만드는 과정으로 삼았습니다.</p>
+</section>
+
+<section class="slide" data-notes="(1분) 별점을 말한 팀원들은 4~5점을 줬습니다. SF 소재가 신선하다, 따뜻한 인간관계에 감동했다는 의견이 많았습니다. 인상 깊은 장면으로는 지수와 레이첼의 대화가 가장 크게 나왔습니다. 쪽수와 인용은 발표 전에 책 원문과 다시 확인하세요.">
+  <div class="kicker">1단계 · 소감과 인상 깊은 장면</div><h2>별점은 높았고, 인상 깊은 장면은 '관계'에 모였습니다</h2>
+  <div class="cols" style="grid-template-columns:.9fr 1.1fr 1fr">
+    <div class="score"><small>별점을 남긴 팀원 기준</small><div class="big">4~5점</div><p>소재가 신선하다</p><p>SF인데 서정적이고 따뜻하다</p><p>사물이 이야기의 중심이다</p></div>
+    <div class="card s"><h3>인상 깊었던 장면</h3><ul><li>지수와 레이첼의 갈등 (341~342쪽): 푸른빛 돌연변이를 지우지 않은 이유가 드러나는 대목</li><li>온실을 떠난 사람들이 모스바나를 여러 곳에 심어 세계를 구했다는 대목</li><li>'우리 죽어도 여기서 죽자' (168쪽)</li></ul></div>
+    <div class="card s"><h3>왜 인상 깊었나</h3><ul><li>보이지 않던 마음이 뒤늦게 확인되어 마음이 아팠다</li><li>작은 유대가 모여 큰 결과를 만든다</li><li>내가 속한 곳과 소속감을 돌아보게 했다</li></ul></div>
+  </div>
+</section>
+
+<section class="slide" data-notes="(1분 20초) 책에는 '더스트 시대에는 이타적인 사람일수록 살아남기 어려웠다'는 문장이 나옵니다. 문명 재건의 이면에 소수의 희생이 있다는 뜻입니다. 팀원 여섯 명 중 다섯 명이 기록해야 한다고 했고, 이유는 후대가 판단할 근거가 되기 때문입니다. 더 흥미로운 건 누가 기록하느냐였는데, 제3자는 존재하기 어렵다는 의견이 나와 결국 여러 사람이 함께 쓰는 쪽으로 모였습니다.">
+  <div class="kicker">2단계 · 논제 토론</div><h2>논제 1. 소수자의 희생은 역사로 기록해야 할까?</h2>
+  <p class="sub">배경: '이타적인 사람들일수록 살아남기 어려웠다' (63쪽)</p>
+  <div class="cols c2">
+    <div>
+      <div class="bars"><div class="bar"><span class="l">기록해야 한다</span><i style="width:300px"></i><b>5명</b></div>
+      <div class="bar"><span class="l">기록하지 않아도 된다</span><i class="g" style="width:60px"></i><b class="g">1명</b></div></div>
+      <div class="card" style="height:330px"><h3>기록해야 하는 이유</h3><ul><li>미래 사람들이 판단할 근거가 된다</li><li>소수의 기록이 있어야 반대편 입장도 알 수 있다</li><li>(반대) 다수의 역사에서는 대단한 일이 아닐 수 있다</li></ul></div>
+    </div>
+    <div class="card warm" style="height:430px"><h3>그렇다면 누가 기록해야 할까?</h3><ul><li>다수의 입장에서 쓰되 소수의 희생을 객관적으로 남기자</li><li>제3자가 쓰자 → 결국 한쪽에 마음이 가므로 제3자는 존재하기 어렵다</li><li>결론: 여러 사람이 각자 쓰고 함께 취합한다</li></ul></div>
+  </div>
+</section>
+
+<section class="slide" data-notes="(1분 30초) 솔라리타 연구소 과학자들은 좋은 의도였지만 통제를 벗어난 나노봇이 더스트가 되었습니다. 유죄냐는 질문에는 다수가 유죄라고 했고 총책임자에게 책임을 물어야 한다는 의견도 있었습니다. 기술 발전을 국가가 제한해도 되느냐는 질문은 3대 3으로 갈렸고, 이번 토론에서 처음 나온 팽팽한 결과였습니다.">
+  <div class="kicker">2단계 · 논제 토론</div><h2>논제 2·3. 기술이 재난이 되면 누구의 책임일까?</h2>
+  <div class="cols c2">
+    <div class="card"><h3>논제 2. 연구소 과학자들은 유죄일까?</h3><ul><li>다수 의견: 유죄. 위험을 알면서도 절차를 지키지 않았고, 결과에 책임이 따른다.</li><li>소수 의견: 개별 과학자보다 연구를 지시한 대표나 총책임자가 책임져야 한다.</li><li>진행자 의견: 직장인으로서, 과학자들이 원해서 실험했을까 하는 의문도 든다.</li></ul></div>
+    <div class="card warm"><h3>논제 3. 기술 발전을 제한해도 될까?</h3>
+      <div class="bars"><div class="bar"><span class="l">제한해야 한다</span><i style="width:100px"></i><b>3명</b></div><div class="bar"><span class="l">제한하면 안 된다</span><i class="g" style="width:100px"></i><b class="g">3명</b></div></div>
+      <ul><li style="font-size:17px">제한: AI 사기와 해킹이 늘고, 사회가 적응하기 전에 기술이 앞서간다. 유전자 가위는 생명윤리법으로 제한한다.</li><li style="font-size:17px">반대: 막아도 막아지지 않고, 뒷거래로 소수만 쓰게 된다. 기술로 기술의 문제를 막을 수 있다.</li></ul></div>
+  </div>
+</section>
+
+<section class="slide" data-notes="(1분) 지수는 나오미에게 식물을 가지고 돔 밖으로 나가라고 말합니다. 완벽한 대안은 아니지만 현상 유지는 예정된 종말이라는 이유입니다. 팀은 떠나야 한다는 쪽과 당장은 유지해야 한다는 쪽으로 갈렸습니다.">
+  <div class="kicker">2단계 · 논제 토론</div><h2>논제 4. 주인공이라면 돔을 유지할까, 떠날까?</h2>
+  <p class="sub">배경: '완벽한 대안은 아니지만 아무것도 하지 않을 수는 없다. 현상 유지란 없다. 예정된 종말뿐이다.'</p>
+  <div class="cols c2" style="height:410px">
+    <div class="card"><h3>떠나야 한다 (돔을 없앤다)</h3><ul><li>밖에는 더 많은 식물학자가 있어 더 나은 답을 찾을 수 있다</li><li>여유가 있을 때 변화를 시작하는 편이 낫다</li><li>안주한 사회는 쇠퇴한 사례가 많다</li></ul></div>
+    <div class="card warm"><h3>당장은 유지해야 한다</h3><ul><li>불완전한 해결책이라 퍼지는 방법이 정해지지 않았다</li><li>안에서 먼저 방법을 찾고, 필요할 때 나가서 함께 해결한다</li><li>플랜 A가 안 될 때를 대비한 플랜 B가 필요하다</li></ul></div>
+  </div>
+</section>
+
+<section class="slide" data-notes="(1분 10초) 두 논제는 책 속 관계와 장소를 우리 삶에 옮겨 본 것입니다. 좋은 사람이라는 평가는 팀원 모두가 상대적이라고 했습니다. 프림 빌리지가 삶의 순환인지 새로 쌓는 삶인지는 처음엔 갈렸다가, 토론 끝에 순환 쪽으로 모였습니다.">
+  <div class="kicker">2단계 · 논제 토론</div><h2>논제 5·6. 좋은 사람과 삶의 순환, 어떻게 볼까?</h2>
+  <div class="cols c2">
+    <div class="card"><h3>좋은 사람이라는 평가는 상대적일까?</h3><ul><li>결론: 모두 상대적이라고 답했다</li><li>관계에 따라 같은 사람이 다르게 평가된다 (직장 상사와 부모의 예)</li><li>'좋다'는 말 자체가 주관적이다</li><li>좋은 사람의 기준: 내 말을 들어 주는 사람, 같은 가치를 가진 사람, 목표가 분명한 사람</li></ul></div>
+    <div class="card warm"><h3>프림 빌리지는 순환일까, 새로 쌓는 삶일까?</h3><ul><li>새로 쌓는 삶: 삶이 끝난 폐허 위에 다른 사람들이 터를 잡았다</li><li>삶의 순환: 방법과 형태만 달라질 뿐 존재가 그 자리를 다시 채운다</li><li>토론 중 의견이 바뀌어 순환 쪽으로 모였다</li><li>팀원 의견: 우리도 누군가 살던 곳에서 살고 있다</li></ul></div>
+  </div>
+</section>
+
+<section class="slide" data-notes="(1분) 가장 큰 배움은 정답이 없는 질문에서도 의견이 바뀔 수 있다는 점이었습니다. 그리고 다음 책인 라스트 젤리 샷에서 같은 질문이 다시 나왔습니다. 책이 달라도 우리가 고민하는 문제는 이어진다는 걸 확인했습니다.">
+  <div class="kicker">정리</div><h2>토론을 하며 알게 된 것</h2>
+  <div class="cols c3">
+    <div class="card"><h3>의견은 바뀔 수 있다</h3><ul><li>논제 1과 6에서 다른 팀원의 말에 설득되어 입장이 바뀌거나 흔들린 팀원이 있었다</li><li>찬반을 이기는 것보다 이유를 듣는 데 의미가 있었다</li></ul></div>
+    <div class="card"><h3>책을 넘어 현실로</h3><ul><li>AI 규제, 유전자 가위, 역사 기록 같은 현실 문제로 확장했다</li><li>SF를 읽는 일이 지금 우리의 질문을 미리 해 보는 일이었다</li></ul></div>
+    <div class="card warm"><h3>다음 책으로 이어짐</h3><ul><li>2회차 『라스트 젤리 샷』에서 '기업을 제재하면 과학 발전이 위축되지 않을까'라는 논제가 다시 나왔다</li></ul></div>
+  </div>
+</section>
+
+<section class="slide end" data-notes="(30초) 서평에서 정리한 한 줄로 마무리합니다. 들어 주셔서 감사합니다. 질문 받겠습니다.">
+  <div class="top">서평 한 줄</div>
+  <h1>『지구 끝의 온실』은 재난 이후를<br>영웅이 아니라 서로를 돌보는 관계로 풀어낸다.</h1>
+  <div class="rule"></div>
+  <p>이 책은 위기 속에서 누구와 어떻게 함께 살아갈지 묻습니다.<br>경청해 주셔서 감사합니다.</p>
+</section>
+
+<div class="foot" id="foot">독심술 · 12기 독서토론클럽</div>
+<div class="num" id="num"></div>
+</div>
+<div id="notes"></div>
+<div id="hud">← → 이동 · F 전체화면 · N 발표 노트</div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),i=0;
+  var stage=document.getElementById('stage'),notes=document.getElementById('notes');
+  var num=document.getElementById('num'),foot=document.getElementById('foot');
+  function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform='translate(-50%,-50%) scale('+s+')';}
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    var dark=slides[i].classList.contains('cover')||slides[i].classList.contains('end');
+    num.style.display=foot.style.display=dark?'none':'block';
+    num.textContent=(i+1)+' / '+slides.length;
+    notes.textContent=slides[i].getAttribute('data-notes')||'';
+    try{history.replaceState(null,'','#'+(i+1))}catch(e){}
+  }
+  addEventListener('resize',fit);
+  addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();show(i+1)}
+    else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();show(i-1)}
+    else if(k==='Home')show(0); else if(k==='End')show(slides.length-1);
+    else if(k==='n'||k==='N')notes.classList.toggle('on');
+    else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+  });
+  var x0=null;
+  addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)show(i+(d<0?1:-1));x0=null});
+  addEventListener('click',function(e){if(e.target.closest('#notes'))return;show(i+(e.clientX<innerWidth*0.25?-1:1))});
+  fit();show((parseInt(location.hash.slice(1),10)||1)-1);
+})();
+</script>
+</body>
+</html>
